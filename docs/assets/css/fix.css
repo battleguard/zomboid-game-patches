@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light;
+  background: #fbfcfa;
+  color: #232925;
+  font-family: system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: #205b42;
+  text-underline-offset: 0.15em;
+}
+
+.site-header {
+  border-bottom: 1px solid #dbe2dc;
+  background: #fff;
+}
+
+.site-nav,
+.fix-article {
+  box-sizing: border-box;
+  max-width: 71rem;
+  margin: 0 auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  flex-wrap: wrap;
+  padding-block: 0.9rem;
+}
+
+.site-name {
+  color: #28392e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.fix-article {
+  padding-block: 2.5rem 4rem;
+}
+
+.fix-article h1,
+.fix-article h2,
+.fix-article h3 {
+  line-height: 1.2;
+}
+
+.fix-article h1 {
+  font-size: clamp(2.35rem, 6vw, 3.8rem);
+  margin: 0 0 1rem;
+}
+
+.fix-article h2 {
+  margin: 2.5rem 0 0.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #dbe2dc;
+  font-size: 1.7rem;
+}
+
+.fix-article h3 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.fix-article p,
+.fix-article li {
+  max-width: 86ch;
+}
+
+.fix-article img,
+.fix-article video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1e2620;
+  border-radius: 0.3rem;
+}
+
+.fix-article figure {
+  margin: 1.5rem 0 2rem;
+}
+
+.fix-article figcaption {
+  margin-top: 0.65rem;
+  color: #46554b;
+  font-size: 0.95rem;
+}
+
+.fix-article code {
+  padding: 0.1em 0.25em;
+  background: #ecf0eb;
+  overflow-wrap: anywhere;
+}
+
+.fix-article pre {
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid #dbe2dc;
+  border-radius: 0.3rem;
+  background: #f1f4f0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.fix-article pre code {
+  padding: 0;
+  background: transparent;
+  overflow-wrap: normal;
+}

@@ -1,8 +1,7 @@
 ---
 title: Lemons and limes
+layout: fix
 ---
-
-[Fix catalog](../)
 
 **Build tested:** Project Zomboid 42.22.2, single-player.
 
@@ -10,25 +9,10 @@ A lemon or lime can stay in inventory after its last use as seasoning. Its
 Hunger turns positive and its encumbrance goes negative. With the mod enabled,
 the recipe keeps the seasoning and the depleted fruit disappears.
 
-## Symptom
-
-In Build 42.22.2, the shared seasoning code can push a partially used ingredient
-past zero. Positive Hunger gives the fruit negative calculated weight. Any recipe
-that uses this code can hit the bug when it asks for more than the ingredient
-has left. For both lemon and lime, hot drinks ask for 2 Hunger points, stir-fry
-asks for 5, and soup asks for 10.
-
-The patch covers lemon and lime across recipes that use the normal
-add-ingredient action in single-player. It lets the action season the dish,
-sets an invalid remainder to zero, and removes the depleted fruit if it is
-still in inventory. The recordings and regression cases use stir-fry as a
-repeatable example.
-
-## See the tooltip change
+## In-game comparison
 
 Both clips use a lemon with 1 Hunger point left and the normal stir-fry
-timed action in Build 42.22.2. The replay pins the game's inventory tooltip
-and shows the item's raw values above it.
+timed action in Build 42.22.2. Watch the lemon in the inventory on the left.
 
 ### Vanilla
 
@@ -36,37 +20,47 @@ The lemon starts at **−1 Hunger**. After seasoning, the same item stays in
 inventory with red **+3 Hunger** and negative encumbrance. The tooltip shows
 **−0.05** encumbrance and the raw weight is about **−0.06**.
 
-<video controls playsinline preload="none" width="680" style="max-width: 100%; height: auto;" poster="media/lemons-and-limes/vanilla-before.png" aria-label="Vanilla lemon tooltip before and after seasoning">
+<video controls playsinline preload="none" width="1600" height="900" poster="media/lemons-and-limes/vanilla-before.png" aria-label="Vanilla lemon tooltip before and after seasoning">
   <source src="media/lemons-and-limes/vanilla.mp4" type="video/mp4">
   <a href="media/lemons-and-limes/vanilla.mp4">Download the vanilla replay</a>
 </video>
 
-![Before seasoning, the lemon tooltip shows green −1 Hunger and 0.02 encumbrance](media/lemons-and-limes/vanilla-before.png)
+<figure>
+  <a href="media/lemons-and-limes/vanilla-before.png"><img src="media/lemons-and-limes/vanilla-before.png" width="1600" height="900" loading="lazy" alt="Vanilla gameplay with the unspent lemon selected in the inventory"></a>
+  <figcaption><strong>Before seasoning.</strong> The selected lemon shows green −1 Hunger and 0.02 encumbrance.</figcaption>
+</figure>
 
-![After seasoning, the same lemon tooltip shows red +3 Hunger and −0.05 encumbrance](media/lemons-and-limes/vanilla-after.png)
+<figure>
+  <a href="media/lemons-and-limes/vanilla-after.png"><img src="media/lemons-and-limes/vanilla-after.png" width="1600" height="900" loading="lazy" alt="Vanilla gameplay with the depleted lemon still in the inventory"></a>
+  <figcaption><strong>After seasoning in vanilla.</strong> The same lemon remains in inventory with red +3 Hunger and negative encumbrance.</figcaption>
+</figure>
 
 ### Patched
 
 The same action seasons the stir-fry. The lemon reaches zero Hunger and zero
 weight, then disappears from inventory.
 
-<video controls playsinline preload="none" width="680" style="max-width: 100%; height: auto;" poster="media/lemons-and-limes/patched-after.png" aria-label="Patched lemon is removed after seasoning">
+<video controls playsinline preload="none" width="1600" height="900" poster="media/lemons-and-limes/patched-after.png" aria-label="Patched lemon is removed after seasoning">
   <source src="media/lemons-and-limes/patched.mp4" type="video/mp4">
   <a href="media/lemons-and-limes/patched.mp4">Download the patched replay</a>
 </video>
 
-![The depleted lemon is removed and the stir-fry keeps the seasoning](media/lemons-and-limes/patched-after.png)
+<figure>
+  <a href="media/lemons-and-limes/patched-after.png"><img src="media/lemons-and-limes/patched-after.png" width="1600" height="900" loading="lazy" alt="Patched gameplay showing the seasoned stir-fry in the inventory with the lemon gone"></a>
+  <figcaption><strong>After seasoning with the patch.</strong> The stir-fry lists lemon as seasoning and the depleted fruit is gone from the inventory.</figcaption>
+</figure>
 
-## Try the mod
+## Affected recipes
 
-1. [Download Zomboid Game Patches for Build 42](../downloads/ZomboidGamePatches.zip).
-2. On Windows, extract the `ZomboidGamePatches` folder into
-   `%USERPROFILE%\Zomboid\mods`. The resulting path to the metadata should be
-   `Zomboid\mods\ZomboidGamePatches\common\mod.info`.
-3. Enable **Zomboid Game Patches** for a single-player save. To compare the
-   two behaviors in the same game, toggle **Lemons and limes** under
-   **Options → Mods → Zomboid Game Patches**, apply, and repeat with a fresh
-   test fruit and dish. **Enable game patches** controls all fixes in the mod.
+The shared seasoning code can push any partially used seasoning past zero when
+a recipe asks for more than the ingredient has left. For lemon and lime, hot
+drinks request 2 Hunger points, stir-fry requests 5, and soup requests 10.
+
+The patch covers lemon and lime across recipes that use the normal
+add-ingredient action in single-player. It lets the action season the dish,
+sets an invalid remainder to zero, and removes the depleted fruit if it is
+still in inventory. Stir-fry is the example used in the clips and regression
+cases.
 
 ## How the code works
 
