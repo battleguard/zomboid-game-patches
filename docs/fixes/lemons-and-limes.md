@@ -20,18 +20,18 @@ The lemon starts at **−1 Hunger**. After seasoning, the same item stays in
 inventory with red **+3 Hunger** and negative encumbrance. The tooltip shows
 **−0.05** encumbrance and the raw weight is about **−0.06**.
 
-<video controls playsinline preload="none" width="1600" height="900" poster="media/lemons-and-limes/vanilla-before.png" aria-label="Vanilla lemon tooltip before and after seasoning">
-  <source src="media/lemons-and-limes/vanilla.mp4" type="video/mp4">
-  <a href="media/lemons-and-limes/vanilla.mp4">Download the vanilla replay</a>
+<video controls playsinline preload="none" width="1600" height="900" poster="media/lemons-and-limes/vanilla-before.png?v=gameplay" aria-label="Vanilla lemon tooltip before and after seasoning">
+  <source src="media/lemons-and-limes/vanilla.mp4?v=gameplay" type="video/mp4">
+  <a href="media/lemons-and-limes/vanilla.mp4?v=gameplay">Download the vanilla replay</a>
 </video>
 
 <figure>
-  <a href="media/lemons-and-limes/vanilla-before.png"><img src="media/lemons-and-limes/vanilla-before.png" width="1600" height="900" loading="lazy" alt="Vanilla gameplay with the unspent lemon selected in the inventory"></a>
+  <a href="media/lemons-and-limes/vanilla-before.png?v=gameplay"><img src="media/lemons-and-limes/vanilla-before.png?v=gameplay" width="1600" height="900" loading="lazy" alt="Vanilla gameplay with the unspent lemon selected in the inventory"></a>
   <figcaption><strong>Before seasoning.</strong> The selected lemon shows green −1 Hunger and 0.02 encumbrance.</figcaption>
 </figure>
 
 <figure>
-  <a href="media/lemons-and-limes/vanilla-after.png"><img src="media/lemons-and-limes/vanilla-after.png" width="1600" height="900" loading="lazy" alt="Vanilla gameplay with the depleted lemon still in the inventory"></a>
+  <a href="media/lemons-and-limes/vanilla-after.png?v=gameplay"><img src="media/lemons-and-limes/vanilla-after.png?v=gameplay" width="1600" height="900" loading="lazy" alt="Vanilla gameplay with the depleted lemon still in the inventory"></a>
   <figcaption><strong>After seasoning in vanilla.</strong> The same lemon remains in inventory with red +3 Hunger and negative encumbrance.</figcaption>
 </figure>
 
@@ -40,13 +40,13 @@ inventory with red **+3 Hunger** and negative encumbrance. The tooltip shows
 The same action seasons the stir-fry. The lemon reaches zero Hunger and zero
 weight, then disappears from inventory.
 
-<video controls playsinline preload="none" width="1600" height="900" poster="media/lemons-and-limes/patched-after.png" aria-label="Patched lemon is removed after seasoning">
-  <source src="media/lemons-and-limes/patched.mp4" type="video/mp4">
-  <a href="media/lemons-and-limes/patched.mp4">Download the patched replay</a>
+<video controls playsinline preload="none" width="1600" height="900" poster="media/lemons-and-limes/patched-after.png?v=gameplay" aria-label="Patched lemon is removed after seasoning">
+  <source src="media/lemons-and-limes/patched.mp4?v=gameplay" type="video/mp4">
+  <a href="media/lemons-and-limes/patched.mp4?v=gameplay">Download the patched replay</a>
 </video>
 
 <figure>
-  <a href="media/lemons-and-limes/patched-after.png"><img src="media/lemons-and-limes/patched-after.png" width="1600" height="900" loading="lazy" alt="Patched gameplay showing the seasoned stir-fry in the inventory with the lemon gone"></a>
+  <a href="media/lemons-and-limes/patched-after.png?v=gameplay"><img src="media/lemons-and-limes/patched-after.png?v=gameplay" width="1600" height="900" loading="lazy" alt="Patched gameplay showing the seasoned stir-fry in the inventory with the lemon gone"></a>
   <figcaption><strong>After seasoning with the patch.</strong> The stir-fry lists lemon as seasoning and the depleted fruit is gone from the inventory.</figcaption>
 </figure>
 
