@@ -100,29 +100,14 @@ end
    portions should leave 3 Hunger points of lemon.
 3. Add the remainder to the other stir-fry. Repeat with a lime.
 
-The native fixture at `tests/native/lemons-and-limes.lua` seeds the remaining
-Hunger on each fruit, then calls the normal add-ingredient completion routine
-in an isolated game. It checks a full fruit and remainders of 3, 1, and half a
-point for both fruits. The full fruit should have 5 points left and stay in
-inventory. Each smaller remainder should reach zero and disappear, while the
-dish keeps the seasoning. The half-point case catches an overshoot even if a
-patch reduces the recipe portion to 1 point.
-
-For a controller run, place the fixture under
-`CitrusRegression/common/media/lua/client/` in the run's mods directory and
-give it a `common/mod.info` with `name=Citrus Regression` and
-`id=CitrusRegression`. Use **Build a mod**, **Main menu**, and `-nosound -debug`.
-Enable `CitrusRegression` alone for the baseline, then enable the patch mod
-alongside it to compare both modes in the same run. After **Click to Start**,
-the fixture opens **Debug Menu → Dev → Unit Tests → Lemons and Limes**.
-Use **Mode: Vanilla / Patched**, then **Run** on a case or **Run All Tests**.
-The test temporarily sets the patch options for each case and restores them
-afterwards. Each mode retains its results. The game also logs them in
-`console.txt` under `[CitrusRegression]`.
+The [in-game regression test][native-test] checks both fruits at their full
+Hunger value and with 3, 1, and half a point left. A full fruit should have
+5 points left and stay in inventory. Each smaller remainder should reach
+zero and disappear, while the dish keeps the seasoning.
 
 ## Observed on Build 42.22.2
 
-Both full-fruit cases passed in the controller's isolated game. All six
+Both full-fruit cases passed in the unpatched game. All six
 partial-fruit cases produced positive Hunger and negative weight, and the fruit
 stayed in inventory. For example, a lemon with 3 points left ended at +1 Hunger
 and −0.02 weight. In all eight cases, the stir-fry recorded the seasoning.
