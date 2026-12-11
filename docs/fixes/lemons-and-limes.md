@@ -20,6 +20,74 @@ from inventory, and the dish should still record it as seasoning. The patch
 runs the normal cooking action, sets an invalid remainder to zero, and removes
 the depleted fruit if the action left it in inventory.
 
+## See the tooltip change
+
+Both clips use a lemon with 1 Hunger point left and the normal stir-fry
+timed action in Build 42.22.2. The replay pins the game's inventory tooltip
+and shows the item's raw values above it.
+
+### Vanilla
+
+The lemon starts at **−1 Hunger**. After seasoning, the same item stays in
+inventory with red **+3 Hunger** and negative encumbrance. The tooltip shows
+**−0.05** encumbrance and the raw weight is about **−0.06**.
+
+<video controls playsinline preload="none" width="680" poster="media/lemons-and-limes/vanilla-before.png" aria-label="Vanilla lemon tooltip before and after seasoning">
+  <source src="media/lemons-and-limes/vanilla.mp4" type="video/mp4">
+  <a href="media/lemons-and-limes/vanilla.mp4">Download the vanilla replay</a>
+</video>
+
+![Before seasoning, the lemon tooltip shows green −1 Hunger and 0.02 encumbrance](media/lemons-and-limes/vanilla-before.png)
+
+![After seasoning, the same lemon tooltip shows red +3 Hunger and −0.05 encumbrance](media/lemons-and-limes/vanilla-after.png)
+
+### Patched
+
+The same action seasons the stir-fry. The lemon reaches zero Hunger and zero
+weight, then disappears from inventory.
+
+<video controls playsinline preload="none" width="680" poster="media/lemons-and-limes/patched-after.png" aria-label="Patched lemon is removed after seasoning">
+  <source src="media/lemons-and-limes/patched.mp4" type="video/mp4">
+  <a href="media/lemons-and-limes/patched.mp4">Download the patched replay</a>
+</video>
+
+![The depleted lemon is removed and the stir-fry keeps the seasoning](media/lemons-and-limes/patched-after.png)
+
+## How the code works
+
+The game stores Hunger in hundredths. A stir-fry asks for `0.05` from a
+lemon with `-0.01` left. Vanilla caps how much nutrition it transfers, but
+uses the full recipe portion when updating the fruit. This simplified trace
+shows the value crossing zero before the engine tries to consume it.
+
+```lua
+local hunger = -0.01
+local portion = 0.05
+hunger = hunger + portion -- +0.04 before vanilla's final use step
+```
+
+The final use step still sees a positive value with uses remaining. In this
+replay the lemon ends up at `+0.03`. The mod wraps the normal action and
+checks whether it changed the lemon or lime to a depleted or invalid state.
+This is the cleanup from the Lua patch, with the settings and item checks
+omitted for brevity.
+
+```lua
+local before = fruit:getHungChange()
+local completed = complete(self) -- season the dish through the normal action
+local after = fruit:getHungChange()
+
+-- A value unequal to itself is NaN, an invalid numeric result.
+if completed and after ~= before and (after >= 0 or after ~= after) then
+    fruit:setHungChange(0)
+    local container = fruit:getContainer()
+    if container then
+        self.character:removeFromHands(fruit)
+        container:Remove(fruit)
+    end
+end
+```
+
 ## Reproduction and regression test
 
 1. In single-player, prepare two separate stir-fries with a regular ingredient.
@@ -57,6 +125,14 @@ and −0.02 weight. In all eight cases, the stir-fry recorded the seasoning.
 All eight passed with the patch enabled in the same profile. All six partial
 fruits reached zero and were removed. The two whole fruits kept five Hunger
 points each. All eight dishes kept their seasoning.
+
+## Player reports
+
+- A player reproduced a **−1 to +2 Hunger** change and negative encumbrance
+  with a lemon in an unmodded Build 42.21.0 stir-fry and posted before and
+  after screenshots. [Steam Bug Reports](https://steamcommunity.com/app/108600/discussions/6/586188069723600362/)
+- A player reported that depleted seasoning remained usable in unmodded
+  Build 42.14.1 and that a lemon's weight went negative. [The Indie Stone forums](https://theindiestone.com/forums/topic/92421-42141-food-as-seasoning-not-vanish-when-all-used/)
 
 [Lua patch][patch] · [Lua regression test][lua-test] · [In-game test fixture][native-test]
 
