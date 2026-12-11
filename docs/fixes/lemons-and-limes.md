@@ -36,7 +36,7 @@ The lemon starts at **−1 Hunger**. After seasoning, the same item stays in
 inventory with red **+3 Hunger** and negative encumbrance. The tooltip shows
 **−0.05** encumbrance and the raw weight is about **−0.06**.
 
-<video controls playsinline preload="none" width="680" poster="media/lemons-and-limes/vanilla-before.png" aria-label="Vanilla lemon tooltip before and after seasoning">
+<video controls playsinline preload="none" width="680" style="max-width: 100%; height: auto;" poster="media/lemons-and-limes/vanilla-before.png" aria-label="Vanilla lemon tooltip before and after seasoning">
   <source src="media/lemons-and-limes/vanilla.mp4" type="video/mp4">
   <a href="media/lemons-and-limes/vanilla.mp4">Download the vanilla replay</a>
 </video>
@@ -50,7 +50,7 @@ inventory with red **+3 Hunger** and negative encumbrance. The tooltip shows
 The same action seasons the stir-fry. The lemon reaches zero Hunger and zero
 weight, then disappears from inventory.
 
-<video controls playsinline preload="none" width="680" poster="media/lemons-and-limes/patched-after.png" aria-label="Patched lemon is removed after seasoning">
+<video controls playsinline preload="none" width="680" style="max-width: 100%; height: auto;" poster="media/lemons-and-limes/patched-after.png" aria-label="Patched lemon is removed after seasoning">
   <source src="media/lemons-and-limes/patched.mp4" type="video/mp4">
   <a href="media/lemons-and-limes/patched.mp4">Download the patched replay</a>
 </video>
