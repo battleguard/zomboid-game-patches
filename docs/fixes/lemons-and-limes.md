@@ -13,12 +13,17 @@ Apply the change before cooking again. The fix runs in single-player.
 
 ## Symptom
 
-Build 42.22.2 requests 5 Hunger points when adding lemon or lime to stir-fry.
-The seasoning code can push a partially used fruit past zero. Positive Hunger
-gives the fruit negative calculated weight. A depleted fruit should disappear
-from inventory, and the dish should still record it as seasoning. The patch
-runs the normal cooking action, sets an invalid remainder to zero, and removes
-the depleted fruit if the action left it in inventory.
+In Build 42.22.2, the shared seasoning code can push a partially used ingredient
+past zero. Positive Hunger gives the fruit negative calculated weight. Any recipe
+that uses this code can hit the bug when it asks for more than the ingredient
+has left. For both lemon and lime, hot drinks ask for 2 Hunger points, stir-fry
+asks for 5, and soup asks for 10.
+
+The patch covers lemon and lime across recipes that use the normal
+add-ingredient action in single-player. It lets the action season the dish,
+sets an invalid remainder to zero, and removes the depleted fruit if it is
+still in inventory. The recordings and regression cases use stir-fry as a
+repeatable example.
 
 ## See the tooltip change
 
@@ -132,7 +137,8 @@ points each. All eight dishes kept their seasoning.
   with a lemon in an unmodded Build 42.21.0 stir-fry and posted before and
   after screenshots. [Steam Bug Reports](https://steamcommunity.com/app/108600/discussions/6/586188069723600362/)
 - A player reported that depleted seasoning remained usable in unmodded
-  Build 42.14.1 and that a lemon's weight went negative. [The Indie Stone forums](https://theindiestone.com/forums/topic/92421-42141-food-as-seasoning-not-vanish-when-all-used/)
+  Build 42.14.1 and that a lemon's weight went negative. The thread also reports
+  the issue when seasoning soup. [The Indie Stone forums](https://theindiestone.com/forums/topic/92421-42141-food-as-seasoning-not-vanish-when-all-used/)
 
 [Lua patch][patch] · [Lua regression test][lua-test] · [In-game test fixture][native-test]
 
