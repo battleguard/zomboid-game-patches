@@ -4,12 +4,11 @@ title: Lemons and limes
 
 [Fix catalog](../)
 
-## Settings
+**Build tested:** Project Zomboid 42.22.2, single-player.
 
-In **Options → Mods → Zomboid Game Patches**, use **Lemons and limes** to
-enable or disable this fix. **Enable game patches** switches all fixes off
-without changing their individual settings. Both settings default to on.
-Apply the change before cooking again. The fix runs in single-player.
+A lemon or lime can stay in inventory after its last use as seasoning. Its
+Hunger turns positive and its encumbrance goes negative. With the mod enabled,
+the recipe keeps the seasoning and the depleted fruit disappears.
 
 ## Symptom
 
@@ -58,6 +57,17 @@ weight, then disappears from inventory.
 
 ![The depleted lemon is removed and the stir-fry keeps the seasoning](media/lemons-and-limes/patched-after.png)
 
+## Try the mod
+
+1. [Download Zomboid Game Patches for Build 42](../downloads/ZomboidGamePatches.zip).
+2. On Windows, extract the `ZomboidGamePatches` folder into
+   `%USERPROFILE%\Zomboid\mods`. The resulting path to the metadata should be
+   `Zomboid\mods\ZomboidGamePatches\common\mod.info`.
+3. Enable **Zomboid Game Patches** for a single-player save. To compare the
+   two behaviors in the same game, toggle **Lemons and limes** under
+   **Options → Mods → Zomboid Game Patches**, apply, and repeat with a fresh
+   test fruit and dish. **Enable game patches** controls all fixes in the mod.
+
 ## How the code works
 
 The game stores Hunger in hundredths. A stir-fry asks for `0.05` from a
@@ -93,6 +103,48 @@ if completed and after ~= before and (after >= 0 or after ~= after) then
 end
 ```
 
+### Proposed Java fix for the game
+
+In `zombie.scripting.objects.EvolvedRecipe.useSpice(Food, ...)`, check the
+remaining Hunger before adding the spice to the dish. Clamp both the amount
+removed from the ingredient and the amount credited to the dish. This keeps
+the existing rotten-food and cooking-skill adjustments within the amount
+actually consumed. Use the existing item-removal and sync path at depletion.
+
+```java
+// Before recording the spice on the dish.
+float remaining = -usedSpice.getHungChange();
+if (!(remaining > 0.0f)) return;
+
+// After the existing rotten-food adjustment to usedHunger.
+realUsedHunger = Math.min(realUsedHunger, remaining);
+usedHunger = Math.min(usedHunger, realUsedHunger);
+// Existing nutrition and mood calculations use these clamped values.
+
+// Replace the final Hunger update and depletion check.
+usedSpice.setHungChange(realUsedHunger - remaining);
+if (realUsedHunger == remaining) {
+    usedSpice.UseAndSync();
+}
+```
+
+`UseAndSync()` calls `Food.setCurrentUses()`. When raw Hunger is already zero,
+the current food branch can pass `0.0f` to `consumeHunger()`, which divides by
+raw Hunger. Guard that branch so the existing item-use code can remove the
+zero-use item normally.
+
+```java
+// Food.setCurrentUses(int newUses), after clamping newUses to zero or higher.
+if (getBaseHunger() == 0.0f) {
+    super.setCurrentUses(newUses);
+} else if (getHungChange() != 0.0f) {
+    consumeHunger((getCurrentUses() - newUses) / 100.0f);
+}
+```
+
+This is a proposed upstream change. The recordings and test results below
+verify the Lua mod on the released game build.
+
 ## Reproduction and regression test
 
 1. In single-player, prepare two separate stir-fries with a regular ingredient.
@@ -100,7 +152,12 @@ end
    portions should leave 3 Hunger points of lemon.
 3. Add the remainder to the other stir-fry. Repeat with a lime.
 
-The [in-game regression test][native-test] checks both fruits at their full
+For the exact recording case, start with a partially used lemon at
+`getHungChange() == -0.01` and add it to a fresh prepared stir-fry. The
+[in-game regression test][native-test] sets that value directly for a
+repeatable run.
+
+The regression test checks both fruits at their full
 Hunger value and with 3, 1, and half a point left. A full fruit should have
 5 points left and stay in inventory. Each smaller remainder should reach
 zero and disappear, while the dish keeps the seasoning.
