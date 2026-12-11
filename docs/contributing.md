@@ -18,6 +18,12 @@ for example `require("ZomboidGamePatches/fixes/lemons-and-limes")`.
 Define only the game API substitutes the test needs. Check engine-dependent
 behavior separately in an isolated Build 42 game and record the result.
 
+Give each gameplay fix its own checkbox under **Options → Mods → Zomboid Game
+Patches**. Client fixes use the options registered in `ZomboidGamePatches/settings.lua`.
+Check the master switch and the fix's checkbox when the action runs so players
+can apply changes in game. Verify that disabling either switch restores vanilla
+behavior. Document where the setting applies if the fix is single-player only.
+
 Keep new logic with its fix. When a second fix needs the same behavior, move
 that code to a helper in `ZomboidGamePatches/helpers/` under the appropriate Lua context.
 
