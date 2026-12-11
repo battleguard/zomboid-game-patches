@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+_site/
+.zombie/
+zombie.json
+game/
+/userdata/*
+!/userdata/mods/
+/userdata/mods/*
+!/userdata/mods/ZomboidGamePatches/
