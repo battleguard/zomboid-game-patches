@@ -1,7 +1,6 @@
 :root {
-  color-scheme: light;
-  background: #fbfcfa;
-  color: #232925;
+  background: var(--page-background);
+  color: var(--text);
   font-family: system-ui, sans-serif;
   line-height: 1.65;
 }
@@ -11,13 +10,13 @@ body {
 }
 
 a {
-  color: #205b42;
+  color: var(--link);
   text-underline-offset: 0.15em;
 }
 
 .site-header {
-  border-bottom: 1px solid #dbe2dc;
-  background: #fff;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .site-nav,
@@ -38,13 +37,15 @@ a {
 }
 
 .site-name {
-  color: #28392e;
+  color: var(--text);
   font-weight: 700;
   text-decoration: none;
 }
 
 .site-links {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 1.25rem;
 }
 
@@ -66,7 +67,7 @@ a {
 .fix-article h2 {
   margin: 2.5rem 0 0.85rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #dbe2dc;
+  border-top: 1px solid var(--border);
   font-size: 1.7rem;
 }
 
@@ -95,22 +96,22 @@ a {
 
 .fix-article figcaption {
   margin-top: 0.65rem;
-  color: #46554b;
+  color: var(--secondary-text);
   font-size: 0.95rem;
 }
 
 .fix-article code {
   padding: 0.1em 0.25em;
-  background: #ecf0eb;
+  background: var(--inline-code);
   overflow-wrap: anywhere;
 }
 
 .fix-article pre {
   padding: 1rem;
   overflow-x: auto;
-  border: 1px solid #dbe2dc;
+  border: 1px solid var(--border);
   border-radius: 0.3rem;
-  background: #f1f4f0;
+  background: var(--code-background);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -122,21 +123,21 @@ a {
 }
 
 .fix-article .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) {
-  color: #732b91;
+  color: var(--syntax-keyword);
 }
 
 .fix-article .highlight :is(.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss) {
-  color: #9b293e;
+  color: var(--syntax-string);
 }
 
 .fix-article .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il) {
-  color: #005b76;
+  color: var(--syntax-number);
 }
 
 .fix-article .highlight :is(.c, .c1, .ch, .cm, .cp, .cs) {
-  color: #526159;
+  color: var(--syntax-comment);
 }
 
 .fix-article .highlight :is(.nb, .nc, .nf) {
-  color: #256449;
+  color: var(--syntax-name);
 }

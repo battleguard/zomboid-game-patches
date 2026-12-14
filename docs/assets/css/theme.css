@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --page-background: light-dark(#fbfcfa, #151a17);
+  --surface: light-dark(#fff, #1c231e);
+  --text: light-dark(#232925, #e1e9e2);
+  --secondary-text: light-dark(#46554b, #b5c4b8);
+  --link: light-dark(#205b42, #8ed8ae);
+  --border: light-dark(#dbe2dc, #3d4a41);
+  --inline-code: light-dark(#ecf0eb, #29342c);
+  --code-background: light-dark(#f1f4f0, #202923);
+  --syntax-keyword: light-dark(#732b91, #dda5f5);
+  --syntax-string: light-dark(#9b293e, #ffaeb8);
+  --syntax-number: light-dark(#005b76, #8dd7f2);
+  --syntax-comment: light-dark(#526159, #9fb8a7);
+  --syntax-name: light-dark(#256449, #a5db9e);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--page-background);
+  color: var(--text);
+}
+
+.wrapper :is(h1, h2, h3, h4, h5, h6, strong, th) {
+  color: var(--text);
+}
+
+.wrapper :is(a, a:hover, a:focus, a:hover small) {
+  color: var(--link);
+}
+
+.wrapper :is(header small, footer small) {
+  color: var(--secondary-text);
+}
+
+.wrapper :is(section, blockquote, th, td, pre) {
+  border-color: var(--border);
+}
+
+.wrapper hr {
+  background: var(--border);
+}
+
+.wrapper :is(pre, code) {
+  background: var(--code-background);
+  color: var(--text);
+}
+
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.theme-control select {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.theme-control select:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
