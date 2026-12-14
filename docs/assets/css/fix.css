@@ -120,3 +120,23 @@ a {
   background: transparent;
   overflow-wrap: normal;
 }
+
+.fix-article .highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow) {
+  color: #732b91;
+}
+
+.fix-article .highlight :is(.s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss) {
+  color: #9b293e;
+}
+
+.fix-article .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il) {
+  color: #005b76;
+}
+
+.fix-article .highlight :is(.c, .c1, .ch, .cm, .cp, .cs) {
+  color: #526159;
+}
+
+.fix-article .highlight :is(.nb, .nc, .nf) {
+  color: #256449;
+}
