@@ -9,6 +9,11 @@ package.preload["PZAPI/ModOptions"] = function()
         function options:addTickBox(id, _, value)
             self[id] = { getValue = function(option) return option.value end, value = value }
         end
+        function options:addTitle() end
+        function options:addDescription() end
+        function options:addSlider(id, name, _, _, _, value)
+            self:addTickBox(id, name, value)
+        end
         function options:getOption(id) return self[id] end
         return options
     end

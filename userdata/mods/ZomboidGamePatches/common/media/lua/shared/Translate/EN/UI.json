@@ -2,5 +2,13 @@
     "UI_ZGP_Title": "Zomboid Game Patches",
     "UI_ZGP_EnableAll": "Enable game patches",
     "UI_ZGP_LemonsAndLimes": "Lemons and limes",
-    "UI_ZGP_LemonsAndLimesTooltip": "Remove depleted lemon and lime seasoning in single-player."
+    "UI_ZGP_LemonsAndLimesTooltip": "Remove depleted lemon and lime seasoning in single-player.",
+    "UI_ZGP_FarmCarcassDecay": "Farm carcass decay",
+    "UI_ZGP_FarmCarcassDecayTooltip": "Give farm animals found dead a range of carcass ages in single-player.",
+    "UI_ZGP_ComfyGridSmarterStorageNames": "Smarter Storage names in Comfy Grid",
+    "UI_ZGP_FarmCarcassOdds": "Farm carcass odds at one year",
+    "UI_ZGP_FarmCarcassOddsDescription": "These odds apply to animals that spawn dead. Rotten uses the remaining percentage. If the sliders total more than 100, their shares are scaled down proportionally.",
+    "UI_ZGP_FarmFresh": "Fresh carcass (%)",
+    "UI_ZGP_FarmStale": "Stale carcass (%)",
+    "UI_ZGP_FarmSkeleton": "Skeleton (%)"
 }

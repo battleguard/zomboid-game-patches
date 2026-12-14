@@ -19,10 +19,13 @@ class FixTests(unittest.TestCase):
         self.assertEqual(metadata["name"], "Zomboid Game Patches")
 
     def test_every_fix_has_a_regression_and_documentation(self):
-        fixes = sorted(LUA.glob("*/ZomboidGamePatches/fixes/**/*.lua"))
+        fixes = sorted([
+            *LUA.glob("*/ZomboidGamePatches/fixes/**/*.lua"),
+            *LUA.glob("*/ZomboidGamePatches/mods/*/fixes/**/*.lua"),
+        ])
         fix_names = {path.stem for path in fixes}
         test_names = {path.stem for path in TESTS.glob("*.lua")}
-        self.assertEqual(len(fixes), len(fix_names), "Fix names must be unique across Lua contexts.")
+        self.assertEqual(len(fixes), len(fix_names), "Fix names must be unique across both Lua layouts.")
         self.assertEqual(fix_names, test_names)
         for fix in fixes:
             with self.subTest(fix=fix.stem):

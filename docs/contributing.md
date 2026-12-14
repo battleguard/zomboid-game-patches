@@ -13,6 +13,16 @@ Give the Lua fix, test and documentation page the same filename stem, such as
 | `tests/fixes/<slug>.lua` | Assertions that reproduce the bug and verify the corrected behavior. |
 | `docs/fixes/<slug>.md` | Symptom, reproduction steps, fix, game build and verification. |
 
+## Fixes for other mods
+
+Place a patch for another mod at
+`userdata/mods/ZomboidGamePatches/common/media/lua/<context>/ZomboidGamePatches/mods/<mod-id>/fixes/<slug>.lua`.
+Use the target's mod ID from `mod.info`. Check that it is active before loading
+its modules or installing the patch. Keep the fix slug unique and use the same
+`tests/fixes/<slug>.lua` and `docs/fixes/<slug>.md` layout.
+
+## Tests and options
+
 Each Lua regression runs in a fresh Lua 5.1 runtime. Use `require` to load the fix,
 for example `require("ZomboidGamePatches/fixes/lemons-and-limes")`.
 Define only the game API substitutes the test needs. Check engine-dependent
