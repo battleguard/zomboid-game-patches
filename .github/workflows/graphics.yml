@@ -1,6 +1,12 @@
 name: Java graphics probe
 on:
   workflow_dispatch:
+    inputs:
+      capture:
+        description: Linux display capture
+        type: choice
+        options: [none, screenshots, video, both]
+        default: none
   push:
     branches: [codex/java-graphics-probe]
     paths: [.github/workflows/graphics.yml, tests/graphics/GraphicsProbe.java]
@@ -13,8 +19,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      CAPTURE: ${{ inputs.capture || 'both' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -29,6 +37,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0
+          if [[ "$CAPTURE" != none ]] && ! command -v ffmpeg; then
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Compile and run LWJGL
         shell: bash
         run: |
@@ -50,4 +61,13 @@ jobs:
           javac -cp 'jars/*' -d jars tests/graphics/GraphicsProbe.java
           cp='jars:jars/*'
           if [[ "$platform" == windows ]]; then cp='jars;jars/*'; fi
-          "${display[@]}" java --enable-native-access=ALL-UNNAMED -Djava.awt.headless=true -cp "$cp" GraphicsProbe
+          "${display[@]}" java --enable-native-access=ALL-UNNAMED -Djava.awt.headless=true -cp "$cp" GraphicsProbe "$CAPTURE"
+      - uses: actions/upload-artifact@v7
+        if: always() && env.CAPTURE != 'none'
+        with:
+          name: graphics-linux
+          path: |
+            capture/*.png
+            capture/*.mp4
+          retention-days: 3
+          if-no-files-found: error
