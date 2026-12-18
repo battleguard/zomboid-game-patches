@@ -1,0 +1,53 @@
+name: Java graphics probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/java-graphics-probe]
+    paths: [.github/workflows/graphics.yml, tests/graphics/GraphicsProbe.java]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Prepare virtual display and Mesa
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0
+      - name: Compile and run LWJGL
+        shell: bash
+        run: |
+          set -eu
+          platform=windows
+          display=()
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            platform=linux
+            export LIBGL_ALWAYS_SOFTWARE=1
+            display=(xvfb-run -a -s "-screen 0 1280x720x24")
+          fi
+          mkdir jars
+          for lib in lwjgl lwjgl-glfw lwjgl-opengl; do
+            for suffix in "" "-natives-$platform"; do
+              jar="$lib-3.3.6$suffix.jar"
+              curl -fsSL --retry 3 "https://repo.maven.apache.org/maven2/org/lwjgl/$lib/3.3.6/$jar" -o "jars/$jar"
+            done
+          done
+          javac -cp 'jars/*' -d jars tests/graphics/GraphicsProbe.java
+          cp='jars:jars/*'
+          if [[ "$platform" == windows ]]; then cp='jars;jars/*'; fi
+          "${display[@]}" java --enable-native-access=ALL-UNNAMED -Djava.awt.headless=true -cp "$cp" GraphicsProbe
